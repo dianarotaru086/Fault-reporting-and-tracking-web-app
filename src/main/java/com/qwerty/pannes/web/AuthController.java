@@ -49,6 +49,14 @@ public class AuthController {
         return UtilisateurDto.de(u, profil.photoUrl(u.getId()));
     }
 
+    @PostMapping("/inscription")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UtilisateurDto inscription(@Valid @RequestBody InscriptionRequest demande, HttpSession session) {
+        Utilisateur u = profil.inscrire(demande);
+        session.setAttribute(SESSION_KEY, u.getId());
+        return UtilisateurDto.de(u, null);
+    }
+
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(HttpSession session) {
