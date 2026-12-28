@@ -75,7 +75,10 @@ function afficherMiseEnPage(utilisateur, pageActive) {
         { id: "profil", texte: "Mon profil", url: "profil.html" }
     ];
     if (utilisateur.role === "ADMIN") {
-        liens.push({ id: "admin", texte: "Administration", url: "admin.html" });
+        // l'administrateur ne signale pas de pannes et n'a donc pas de « Mes pannes »
+        const sansAdmin = liens.filter(l => l.id !== "signaler" && l.id !== "mes-pannes");
+        liens.length = 0;
+        liens.push(...sansAdmin, { id: "admin", texte: "Administration", url: "admin.html" });
     }
 
     const menu = liens.map(l =>
@@ -151,7 +154,7 @@ function tableauPannes(pannes, messageVide) {
             <td>${p.id}</td>
             <td><a href="detail.html?id=${p.id}">${echapper(p.titre)}</a></td>
             <td>${p.unite ? `<strong>${echapper(p.unite)}</strong><br>` : ""}${p.campus ? echapper(campusCourt(p.campus)) + " · " : ""}${echapper(p.lieu)}</td>
-            <td>${echapper(p.categorieLibelle)}</td>
+            <td>${echapper(p.categorieLibelle)}${p.categoriePrecision ? `<br><span class="precision">${echapper(p.categoriePrecision)}</span>` : ""}</td>
             <td class="${p.priorite === "HAUTE" ? "priorite-haute" : ""}">${echapper(p.prioriteLibelle)}</td>
             <td><span class="statut ${classeStatut(p.statut)}">${echapper(p.statutLibelle)}</span></td>
             <td>${formaterDate(p.dateSignalement)}</td>

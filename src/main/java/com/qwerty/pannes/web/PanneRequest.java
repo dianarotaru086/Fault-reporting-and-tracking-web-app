@@ -26,6 +26,9 @@ public record PanneRequest(
         @NotNull(message = "Choisissez une catégorie.")
         Categorie categorie,
 
+        @Size(max = 100, message = "La précision ne peut pas dépasser 100 caractères.")
+        String precisionCategorie,
+
         @NotNull(message = "Choisissez une priorité.")
         Priorite priorite) {
 }

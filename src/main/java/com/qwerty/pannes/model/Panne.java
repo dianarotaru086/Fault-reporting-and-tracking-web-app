@@ -25,6 +25,9 @@ public class Panne {
     @Column(nullable = false, length = 20)
     private Categorie categorie;
 
+    @Column(name = "categorie_precision", length = 100)
+    private String categoriePrecision;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
     private Priorite priorite;
@@ -85,6 +88,9 @@ public class Panne {
 
     public Categorie getCategorie() { return categorie; }
     public void setCategorie(Categorie categorie) { this.categorie = categorie; }
+
+    public String getCategoriePrecision() { return categoriePrecision; }
+    public void setCategoriePrecision(String categoriePrecision) { this.categoriePrecision = categoriePrecision; }
 
     public Priorite getPriorite() { return priorite; }
     public void setPriorite(Priorite priorite) { this.priorite = priorite; }

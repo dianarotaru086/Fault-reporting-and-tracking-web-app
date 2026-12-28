@@ -16,6 +16,14 @@
 
     <div id="bloc-prises" hidden>
         <h2>Pannes que j'ai prises en charge</h2>
+        <div class="filtre-statut">
+            <label for="filtre-statut">Afficher</label>
+            <select id="filtre-statut">
+                <option value="">Toutes mes pannes</option>
+                <option value="IN_PROGRESS">En cours (In progress)</option>
+                <option value="DONE">Terminées (Done)</option>
+            </select>
+        </div>
         <div class="tableau" id="prises"></div>
     </div>
 </div>
@@ -25,6 +33,10 @@
     (async () => {
         const utilisateur = await exigerConnexion();
         if (!utilisateur) return;
+        if (utilisateur.role === "ADMIN") {
+            window.location.href = "admin.html";
+            return;
+        }
 
         afficherMiseEnPage(utilisateur, "mes-pannes");
 
@@ -36,8 +48,18 @@
 
             if (utilisateur.role === "RESPONSABLE") {
                 document.getElementById("bloc-prises").hidden = false;
-                document.getElementById("prises").innerHTML =
-                    tableauPannes(donnees.priseEnCharge, "Vous n'avez pris aucune panne en charge.");
+                const filtre = document.getElementById("filtre-statut");
+
+                const afficherPrises = () => {
+                    const liste = donnees.priseEnCharge.filter(p => !filtre.value || p.statut === filtre.value);
+                    const vide = donnees.priseEnCharge.length === 0
+                        ? "Vous n'avez pris aucune panne en charge."
+                        : "Aucune panne ne correspond à ce statut.";
+                    document.getElementById("prises").innerHTML = tableauPannes(liste, vide);
+                };
+
+                filtre.addEventListener("change", afficherPrises);
+                afficherPrises();
             }
         } catch (e) {
             const alerte = document.getElementById("alerte");

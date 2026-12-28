@@ -87,7 +87,7 @@
                         <dd><span class="statut ${classeStatut(p.statut)}">${echapper(p.statutLibelle)}</span></dd>
                         <dt>Priorité</dt>
                         <dd class="${p.priorite === "HAUTE" ? "priorite-haute" : ""}">${echapper(p.prioriteLibelle)}</dd>
-                        <dt>Catégorie</dt><dd>${echapper(p.categorieLibelle)}</dd>
+                        <dt>Catégorie</dt><dd>${echapper(p.categorieLibelle)}${p.categoriePrecision ? " : " + echapper(p.categoriePrecision) : ""}</dd>
                         <dt>Campus</dt>
                         <dd>${p.campus ? echapper(p.campus) + "<br>" + echapper(p.campusAdresse) : "Non renseigné"}</dd>
                         <dt>Faculté / service</dt><dd>${p.unite ? echapper(p.unite) : "Non renseigné"}</dd>

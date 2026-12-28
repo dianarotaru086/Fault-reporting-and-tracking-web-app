@@ -45,6 +45,11 @@ public class PanneService {
     @Transactional
     public PanneDto signaler(PanneRequest demande, Long utilisateurId) {
         Utilisateur signaleur = connecte(utilisateurId);
+        if (signaleur.getRole() == Role.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                    "Un administrateur ne peut pas signaler de panne.");
+        }
+        String precision = precisionValide(demande);
 
         Panne panne = new Panne(
                 demande.titre().trim(),
@@ -53,6 +58,7 @@ public class PanneService {
                 demande.categorie(),
                 demande.priorite(),
                 signaleur);
+        panne.setCategoriePrecision(precision);
         panne.setUnite(trouverUnite(demande.uniteId()));
         panne = pannes.save(panne);
 
@@ -185,12 +191,14 @@ public class PanneService {
     public PanneDto modifier(Long panneId, PanneRequest demande, Long utilisateurId) {
         Utilisateur utilisateur = connecte(utilisateurId);
         Panne panne = trouverModifiable(panneId, utilisateur);
+        String precision = precisionValide(demande);
 
         panne.setTitre(demande.titre().trim());
         panne.setDescription(demande.description().trim());
         panne.setUnite(trouverUnite(demande.uniteId()));
         panne.setLieu(demande.lieu().trim());
         panne.setCategorie(demande.categorie());
+        panne.setCategoriePrecision(precision);
         panne.setPriorite(demande.priorite());
         pannes.saveAndFlush(panne);
 
@@ -219,6 +227,17 @@ public class PanneService {
     private Panne trouver(Long id) {
         return pannes.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Panne introuvable."));
+    }
+
+    private static String precisionValide(PanneRequest demande) {
+        if (demande.categorie() != Categorie.AUTRE) {
+            return null;
+        }
+        String precision = demande.precisionCategorie() == null ? "" : demande.precisionCategorie().trim();
+        if (precision.isEmpty()) {
+            throw new ErreurChamp("precisionCategorie", "Précisez la nature de la panne.");
+        }
+        return precision;
     }
 
     private Unite trouverUnite(Long id) {

@@ -11,6 +11,7 @@ public record PanneDto(
         String lieu,
         Categorie categorie,
         String categorieLibelle,
+        String categoriePrecision,
         Priorite priorite,
         String prioriteLibelle,
         Statut statut,
@@ -30,7 +31,7 @@ public record PanneDto(
         Campus campus = unite == null ? null : unite.getCampus();
         return new PanneDto(
                 p.getId(), p.getTitre(), p.getDescription(), p.getLieu(),
-                p.getCategorie(), p.getCategorie().getLibelle(),
+                p.getCategorie(), p.getCategorie().getLibelle(), p.getCategoriePrecision(),
                 p.getPriorite(), p.getPriorite().getLibelle(),
                 p.getStatut(), p.getStatut().getLibelle(),
                 p.getDateSignalement(), p.getDateResolution(),

@@ -17,5 +17,7 @@ public record AdminUtilisateurDto(
         String unite,
         LocalDateTime dateInscription,
         long nbSignalees,
-        long nbPrises) {
+        long nbPrises,
+        boolean actif,
+        long nbNonResolues) {
 }

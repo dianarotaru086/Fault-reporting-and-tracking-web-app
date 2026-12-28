@@ -32,6 +32,11 @@
             document.getElementById("titre").textContent = "Bonjour, " + utilisateur.nomComplet;
 
             afficherMiseEnPage(utilisateur, "accueil");
+
+            if (utilisateur.role === "ADMIN") {
+                document.querySelectorAll('.actions a[href="signaler.html"], .actions a[href="mes-pannes.html"]')
+                    .forEach(lien => lien.remove());
+            }
         })();
     </script>
 </body>
